@@ -1138,7 +1138,7 @@
     {
       "name": "create_price_alert",
       "title": "Create price alert",
-      "description": "Creates a new price alert (Swedish: \"kurslarm\") for an instrument. Three alert types are supported:\n- \"price\": triggers when the price crosses a fixed threshold. Requires \"price\". \"direction\" is optional here: if omitted, it's inferred by comparing \"price\" to the instrument's last known price (which may be delayed up to ~15 minutes).\n- \"percentage\": triggers when the price moves by a given percentage from a reference price. Requires \"price\" (the reference price) and \"percentage\". Optionally \"repeating\" to re-trigger at each new level. \"direction\" is optional and defaults to \"both\" (trigger on a move in either direction) when omitted.\n- \"trailing\": triggers when the price drops X% from its peak (direction \"below\") or rises X% from its trough (direction \"above\"), measured from a reference price. Requires \"price\" (the reference price), \"percentage\", and an explicit \"direction\".",
+      "description": "Creates a new price alert (Swedish: \"kurslarm\") for an instrument. Three alert types are supported:\n- \"price\": triggers when the price crosses a fixed threshold. Requires \"price\". \"direction\" is optional here: if omitted, it's inferred by comparing \"price\" to the instrument's last known price (which may be delayed up to ~15 minutes).\n- \"percentage\": triggers when the price moves by a given percentage from a reference price. Requires \"price\" (the reference price) and \"percentage\". Optionally \"repeating\" to re-trigger at each new level. \"direction\" is optional and defaults to \"both\" (trigger on a move in either direction) when omitted.\n- \"trailing\": triggers when the price drops X% from its peak (direction \"below\") or rises X% from its trough (direction \"above\"), measured from a reference price. Requires \"price\" (the reference price), \"percentage\", and an explicit \"direction\". Optionally \"repeating\" to create a new trailing alert after each trigger, using the triggering price as its new reference.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1183,7 +1183,7 @@
             "default": null
           },
           "repeating": {
-            "description": "Whether the percentage alert should re-trigger at each new price level. Only applies to alertType \"percentage\".",
+            "description": "Whether to create a new alert after each trigger using the triggering price as its new reference. Applies to alertType \"percentage\" and \"trailing\". Defaults to false.",
             "type": [
               "boolean",
               "null"
