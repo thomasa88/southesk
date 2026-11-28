@@ -112,7 +112,7 @@
     {
       "name": "create_trade_ticket",
       "title": "Create trade ticket",
-      "description": "Creates a pre-filled trade ticket URL for the Montrose app. Specify side (Buy/Sell), quantity or amount, and an instrument identifier. Use orderbookId directly when known, since it is the safest identifier. If you only know a ticker or name and it may be ambiguous, call search_instruments first to find the correct orderbookId, then call create_trade_ticket. Returns a URL that opens the trade ticket in the Montrose app with the order details pre-filled.",
+      "description": "Creates a trade ticket for handover to the Montrose app: an order proposal the customer opens in the app, where they can review and change it and then place the order themselves. This tool does not place an order; nothing is sent to market until the customer places it in the app. Specify side (Buy/Sell), quantity or amount, and an instrument identifier. Use orderbookId directly when known, since it is the safest identifier. If you only know a ticker or name and it may be ambiguous, call search_instruments first to find the correct orderbookId, then call create_trade_ticket. Returns a URL that opens the trade ticket in the Montrose app with the order details pre-filled.",
       "inputSchema": {
         "type": "object",
         "properties": {
